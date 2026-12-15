@@ -6,11 +6,12 @@ final class GlobalHotKey {
     private static var nextID: UInt32 = 1
     private static var handlerInstalled = false
 
+    private let id: UInt32
     private var ref: EventHotKeyRef?
 
     init?(keyCode: Int, modifiers: Int, action: @escaping () -> Void) {
         Self.installHandlerIfNeeded()
-        let id = Self.nextID
+        id = Self.nextID
         let status = RegisterEventHotKey(
             UInt32(keyCode),
             UInt32(modifiers),
@@ -22,6 +23,13 @@ final class GlobalHotKey {
         guard status == noErr, ref != nil else { return nil }
         Self.nextID += 1
         Self.actions[id] = action
+    }
+
+    func unregister() {
+        guard let ref else { return }
+        UnregisterEventHotKey(ref)
+        self.ref = nil
+        Self.actions[id] = nil
     }
 
     private static func installHandlerIfNeeded() {

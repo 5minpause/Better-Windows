@@ -48,12 +48,23 @@ struct KeyBindingsTests {
         #expect(KeyBindings.command(keyCode: kVK_DownArrow, flags: [.maskCommand, .maskNumericPad, .maskSecondaryFn]) == .place(.down))
     }
 
+    @Test func plainArrowsNudge() {
+        #expect(KeyBindings.command(keyCode: kVK_LeftArrow, flags: []) == .nudge(.left))
+        #expect(KeyBindings.command(keyCode: kVK_UpArrow, flags: [.maskNumericPad, .maskSecondaryFn]) == .nudge(.up))
+        #expect(KeyBindings.command(keyCode: kVK_UpArrow, flags: .maskShift) == nil)
+    }
+
+    @Test func onlyNudgeRepeats() {
+        #expect(ModeCommand.nudge(.left).repeats)
+        #expect(!ModeCommand.place(.left).repeats)
+        #expect(!ModeCommand.moveToDisplay(.left).repeats)
+    }
+
     @Test func optionArrowsMoveToDisplay() {
         #expect(KeyBindings.command(keyCode: kVK_RightArrow, flags: .maskAlternate) == .moveToDisplay(.right))
     }
 
     @Test func otherModifierCombinationsAreUnbound() {
-        #expect(KeyBindings.command(keyCode: kVK_LeftArrow, flags: []) == nil)
         #expect(KeyBindings.command(keyCode: kVK_LeftArrow, flags: [.maskCommand, .maskAlternate]) == nil)
         #expect(KeyBindings.command(keyCode: kVK_LeftArrow, flags: [.maskCommand, .maskShift]) == nil)
         #expect(KeyBindings.command(keyCode: kVK_Return, flags: .maskCommand) == nil)

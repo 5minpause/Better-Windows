@@ -1,5 +1,4 @@
 import AppKit
-import Carbon.HIToolbox
 
 final class KeyboardMode {
     private static let timeout: Duration = .seconds(5)
@@ -11,6 +10,9 @@ final class KeyboardMode {
     private var halves = HalfSequence()
     private var history = FrameHistory<AXUIElement>()
     private var timeoutTask: Task<Void, Never>?
+
+    var toggleShortcut = KeyCombo.default
+    var nudgeDistance: CGFloat = 10
 
     var isActive: Bool { tap != nil }
 
@@ -53,7 +55,7 @@ final class KeyboardMode {
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
         switch type {
         case .keyDown:
-            if isToggleHotKey(keyCode: keyCode, flags: event.flags) {
+            if toggleShortcut.matches(keyCode: Int(keyCode), flags: event.flags) {
                 return .pass
             }
             guard let command = KeyBindings.command(keyCode: Int(keyCode), flags: event.flags) else {
@@ -61,7 +63,7 @@ final class KeyboardMode {
                 return .pass
             }
             consumedKeys.insert(keyCode)
-            if event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
+            if command.repeats || event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
                 Task { self.perform(command) }
             }
             return .consume
@@ -71,10 +73,6 @@ final class KeyboardMode {
             Task { self.exit() }
             return .pass
         }
-    }
-
-    private func isToggleHotKey(keyCode: Int64, flags: CGEventFlags) -> Bool {
-        keyCode == kVK_ANSI_M && flags.contains([.maskCommand, .maskAlternate])
     }
 
     private func perform(_ command: ModeCommand) {
@@ -90,6 +88,11 @@ final class KeyboardMode {
             restore(window)
         case .toggleMaximize:
             toggleMaximize(window)
+        case .nudge(let direction):
+            halves.reset()
+            arrange(window) { frame, _, _ in
+                Layout.nudged(frame, toward: direction, by: nudgeDistance)
+            }
         case .center:
             arrange(window) { frame, display, _ in
                 Layout.centered(frame, in: display.visibleFrame)

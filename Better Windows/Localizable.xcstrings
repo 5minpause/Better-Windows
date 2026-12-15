@@ -54,6 +54,16 @@
         }
       }
     },
+    "Click and press a new shortcut. Esc cancels.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicken und neues Kürzel drücken. Esc bricht ab."
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "de": {
@@ -70,6 +80,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Halber Bildschirm"
+          }
+        }
+      }
+    },
+    "Include ⌘ or ⌃": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit ⌘ oder ⌃ kombinieren"
           }
         }
       }
@@ -104,6 +124,26 @@
         }
       }
     },
+    "Nudge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschieben"
+          }
+        }
+      }
+    },
+    "Nudge step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrittweite"
+          }
+        }
+      }
+    },
     "Open System Settings…": {
       "localizations": {
         "de": {
@@ -124,6 +164,16 @@
         }
       }
     },
+    "Press shortcut…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kürzel drücken…"
+          }
+        }
+      }
+    },
     "Quarter (press quickly)": {
       "localizations": {
         "de": {
@@ -140,6 +190,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beenden"
+          }
+        }
+      }
+    },
+    "Reset to default": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Standard zurücksetzen"
           }
         }
       }
@@ -183,6 +243,9 @@
           }
         }
       }
+    },
+    "pt": {
+      "shouldTranslate": false
     }
   },
   "version": "1.0"

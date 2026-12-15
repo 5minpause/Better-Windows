@@ -27,6 +27,14 @@ struct LayoutTests {
         #expect(Layout.frame(for: .quarter(.right, .down), in: area) == CGRect(x: 756, y: 485, width: 756, height: 460))
     }
 
+    @Test func nudgeMovesWithoutResizing() {
+        let frame = CGRect(x: 100, y: 100, width: 400, height: 300)
+        #expect(Layout.nudged(frame, toward: .left, by: 10) == CGRect(x: 90, y: 100, width: 400, height: 300))
+        #expect(Layout.nudged(frame, toward: .right, by: 10) == CGRect(x: 110, y: 100, width: 400, height: 300))
+        #expect(Layout.nudged(frame, toward: .up, by: 10) == CGRect(x: 100, y: 90, width: 400, height: 300))
+        #expect(Layout.nudged(frame, toward: .down, by: 10) == CGRect(x: 100, y: 110, width: 400, height: 300))
+    }
+
     @Test func centeredKeepsSize() {
         let frame = CGRect(x: 10, y: 40, width: 800, height: 600)
         #expect(Layout.centered(frame, in: area) == CGRect(x: 356, y: 185, width: 800, height: 600))

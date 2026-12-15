@@ -32,6 +32,15 @@ enum Layout {
         }
     }
 
+    static func nudged(_ frame: CGRect, toward direction: Direction, by distance: CGFloat) -> CGRect {
+        switch direction {
+        case .left: frame.offsetBy(dx: -distance, dy: 0)
+        case .right: frame.offsetBy(dx: distance, dy: 0)
+        case .up: frame.offsetBy(dx: 0, dy: -distance)
+        case .down: frame.offsetBy(dx: 0, dy: distance)
+        }
+    }
+
     static func centered(_ frame: CGRect, in area: CGRect) -> CGRect {
         let width = min(frame.width, area.width)
         let height = min(frame.height, area.height)

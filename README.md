@@ -2,10 +2,11 @@
 
 A tiny macOS menu bar app that arranges windows from the keyboard.
 
-Press <kbd>⌥⌘M</kbd> and Better Windows takes over the front window until you press <kbd>esc</kbd>, press a key it doesn't know, click somewhere, or wait five seconds:
+Press <kbd>⌃⌥M</kbd> and Better Windows takes over the front window until you press <kbd>esc</kbd>, press a key it doesn't know, click somewhere, or wait five seconds:
 
 | Key | Action |
 |---|---|
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Nudge the window in that direction, 10 pt by default (hold to keep moving) |
 | <kbd>⌘</kbd> + <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Left, right, top or bottom half of the screen |
 | <kbd>⌘←</kbd> then quickly <kbd>⌘↑</kbd> | Quarter (any horizontal + vertical pair) |
 | <kbd>⌥</kbd> + <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move to the next display in that direction, keeping the window's relative size and position |
@@ -14,7 +15,9 @@ Press <kbd>⌥⌘M</kbd> and Better Windows takes over the front window until yo
 | <kbd>⌫</kbd> | Restore the size and position the window had before Better Windows first touched it |
 | <kbd>esc</kbd> | Done |
 
-Every action keeps the mode open, so you can chain them: <kbd>⌥⌘M</kbd> <kbd>⌥→</kbd> <kbd>⌘←</kbd> moves a window to the right display and puts it on the left half.
+Both the shortcut and the nudge step can be changed in **Settings…** in the menu bar. Click the shortcut field and press the new combination; it needs <kbd>⌘</kbd> or <kbd>⌃</kbd>, because macOS no longer allows global shortcuts with only <kbd>⌥</kbd>. The nudge step goes from 1 to 200 pt.
+
+Every action keeps the mode open, so you can chain them: <kbd>⌃⌥M</kbd> <kbd>⌥→</kbd> <kbd>⌘←</kbd> moves a window to the right display and puts it on the left half.
 
 ## Why
 
@@ -25,11 +28,9 @@ I used [Moom](https://manytricks.com/moom/) for exactly this. Better Windows is 
 - macOS 15 or later
 - Accessibility access (System Settings → Privacy & Security → Accessibility). Moving other apps' windows isn't possible without it.
 
-<kbd>⌥⌘M</kbd> is also *Minimize All* in many apps. Better Windows takes the shortcut globally while it's running.
-
 ## How it works
 
-- <kbd>⌥⌘M</kbd> is a Carbon hotkey (`RegisterEventHotKey`).
+- <kbd>⌃⌥M</kbd> is a Carbon hotkey (`RegisterEventHotKey`).
 - While the mode is active, a `CGEventTap` captures the mode keys and swallows them. The tap only exists while the mode is active; outside of it Better Windows sees no keystrokes at all. The tap is needed because macOS refuses Carbon hotkeys whose only modifier is <kbd>⌥</kbd>.
 - Windows are read and moved through the Accessibility API (`AXUIElement`). Size is set, then position, then size again, so apps with minimum sizes still land in place. `AXEnhancedUserInterface` is switched off while resizing, because it makes Chromium and Electron apps animate and drift.
 - Windows that can't be resized are centered in the target area. Full-screen windows are left alone.

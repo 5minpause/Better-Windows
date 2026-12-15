@@ -3,11 +3,16 @@ import CoreGraphics
 
 enum ModeCommand: Equatable, Sendable {
     case place(Direction)
+    case nudge(Direction)
     case moveToDisplay(Direction)
     case toggleMaximize
     case center
     case restore
     case dismiss
+
+    var repeats: Bool {
+        if case .nudge = self { true } else { false }
+    }
 }
 
 enum KeyBindings {
@@ -17,6 +22,7 @@ enum KeyBindings {
         let modifiers = flags.intersection(relevantFlags)
         if let direction = direction(for: keyCode) {
             switch modifiers {
+            case []: return .nudge(direction)
             case .maskCommand: return .place(direction)
             case .maskAlternate: return .moveToDisplay(direction)
             default: return nil

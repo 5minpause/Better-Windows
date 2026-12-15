@@ -82,6 +82,7 @@ struct Shortcut: Identifiable {
     var id: String { keys }
 
     static let modeKeys: [Shortcut] = [
+        Shortcut(keys: "← → ↑ ↓", action: "Nudge"),
         Shortcut(keys: "⌘ ← → ↑ ↓", action: "Half screen"),
         Shortcut(keys: "⌘ ← ↑", action: "Quarter (press quickly)"),
         Shortcut(keys: "⌥ ← → ↑ ↓", action: "Move to next display"),
